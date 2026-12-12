@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MALLORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b18;color:white;
+ font-family:Arial,sans-serif;
+ display:flex;justify-content:center;
+ min-height:100vh;
+}
+.app{width:100%;max-width:480px;padding:25px}
+h1{color:#40d9ff;text-align:center;font-size:38px}
+.tag{text-align:center;color:#91a9bd}
+.panel{
+ margin-top:35px;padding:25px;
+ background:#101d30;border:1px solid #174d70;
+ border-radius:20px;
+}
+#reply{color:#8eeaff;min-height:45px}
+input{
+ width:100%;padding:15px;border-radius:12px;
+ border:1px solid #40d9ff;background:#071322;
+ color:white;margin-top:15px;
+}
+button{
+ width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:12px;
+ background:#08bce8;color:#00121d;
+ font-weight:bold;font-size:16px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>MALLORA</h1>
+<p class="tag">YOUR NEXT-GENERATION AI ASSISTANT</p>
+<div class="panel">
+<h2>Hello, Boss!</h2>
+<p>I am MALLORA. Your intelligent assistant.</p>
+<p id="reply">How can I help you today?</p>
+<input id="message" placeholder="Ask MALLORA anything...">
+<button onclick="ask()">SEND MESSAGE</button>
+</div>
+</div>
+<script>
+function ask(){
+ const msg=document.getElementById("message").value.trim();
+ document.getElementById("reply").innerText=
+ msg ? "MALLORA received: "+msg : "Boss, please enter a message.";
+}
+</script>
+</body>
+</html>
