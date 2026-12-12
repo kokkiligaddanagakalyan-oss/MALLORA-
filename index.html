@@ -59,6 +59,19 @@ function startVoice() {
   if (!SpeechRecognition) {
     document.getElementById("reply").innerText = "Voice not supported in this browser.";
     return;
+const recognition = new SpeechRecognition();
+recognition.lang = "en-US";
+
+recognition.onresult = function(event) {
+  const message = event.results[0][0].transcript;
+  document.getElementById("reply").innerText = message;
+
+  const voice = new SpeechSynthesisUtterance("Hello Boss! I am MALLORA.");
+  window.speechSynthesis.speak(voice);
+};
+
+recognition.start();
+}
   }
   const recognition = new SpeechRecognition();
 
